@@ -1,0 +1,223 @@
+{
+ "files": {
+  "aggregate.csv": {
+   "rows": 148752,
+   "bytes": 51834162,
+   "sha256": "9d4437c38a29b2fb3ab553efdc9840bb05e24d636ff304b71496b2b3bb821f79",
+   "stored_as": [
+    "aggregate.csv.gz"
+   ]
+  },
+  "budget_sweep.csv": {
+   "rows": 47436,
+   "bytes": 16791260,
+   "sha256": "c785738c59a0eeb34a9476d2e6875ce6870fb455781ea355de3ad33dd0507367",
+   "stored_as": [
+    "budget_sweep.csv.gz"
+   ]
+  },
+  "config.json": {
+   "rows": null,
+   "bytes": 3593,
+   "sha256": "49ae800431e6a133cda17fd549e99300440e92a0471a9a2a3d4f7edd2b054c07",
+   "stored_as": [
+    "config.json.gz"
+   ]
+  },
+  "fixed_tracks.csv": {
+   "rows": 2808,
+   "bytes": 1150630,
+   "sha256": "a17a0d3adef6d4d3681012e465b0d47af91be49c5a15e08428abe2d82d8a3579",
+   "stored_as": [
+    "fixed_tracks.csv.gz"
+   ]
+  },
+  "fixed_tracks_strict.csv": {
+   "rows": 2808,
+   "bytes": 1180943,
+   "sha256": "51ebc5c2bb3aee33a019457d0a32d18bb91f864fc463f21587c712797dd62acc",
+   "stored_as": [
+    "fixed_tracks_strict.csv.gz"
+   ]
+  },
+  "noise_check.csv": {
+   "rows": 4020,
+   "bytes": 853162,
+   "sha256": "9ae24660e55a1617e1667cd461dcb4bbf0fa346312d1e41fdbda65d275570198",
+   "stored_as": [
+    "noise_check.csv.gz"
+   ]
+  },
+  "overhead.csv": {
+   "rows": 585,
+   "bytes": 11773,
+   "sha256": "59fb021bc126325f3c155b8e3af4a9f13652026ab6713d553f4b1c29c0a4677e",
+   "stored_as": [
+    "overhead.csv.gz"
+   ]
+  },
+  "reanalysis_cost.csv": {
+   "rows": 39,
+   "bytes": 1751,
+   "sha256": "99e67cf80956460c3ffdc737b8204fa0c9a8744f78c1422a7ef2067c80134dff",
+   "stored_as": [
+    "reanalysis_cost.csv.gz"
+   ]
+  },
+  "reanalysis_effects.csv": {
+   "rows": 66,
+   "bytes": 10374,
+   "sha256": "1bc9edb14eba037d66bbbaf0da0f2cb0eee21fb277b0fa9316e92d1a2379ccb1",
+   "stored_as": [
+    "reanalysis_effects.csv.gz"
+   ]
+  },
+  "reanalysis_noise.csv": {
+   "rows": 32160,
+   "bytes": 11727486,
+   "sha256": "f1288ad3958033558e34d7fc2ae4f6099f98a027ab58e8448d24ecc144994fb6",
+   "stored_as": [
+    "reanalysis_noise.csv.gz"
+   ]
+  },
+  "reanalysis_safety.csv": {
+   "rows": 3120,
+   "bytes": 550588,
+   "sha256": "e2fd68242bd90711a80859b83b60ce1fd8915100daac121bc7c9892ff935b1a6",
+   "stored_as": [
+    "reanalysis_safety.csv.gz"
+   ]
+  },
+  "reanalysis_safety_table.csv": {
+   "rows": 39,
+   "bytes": 5457,
+   "sha256": "67afc41f0eee411de1dbd329b9217a0e8a179aea15fb2d8e27ac88c0525f6c9c",
+   "stored_as": [
+    "reanalysis_safety_table.csv.gz"
+   ]
+  },
+  "results.csv": {
+   "rows": 1507662,
+   "bytes": 345591980,
+   "sha256": "4bfee98dcf8d0dc7892d709504f4e5ede57ee7668035932737554881e3ddd807",
+   "stored_as": [
+    "results.csv.gz.part00",
+    "results.csv.gz.part01",
+    "results.csv.gz.part02"
+   ]
+  },
+  "rules.csv": {
+   "rows": 476,
+   "bytes": 93845,
+   "sha256": "df9877f87d114b77f73d31b4378c2386c0dabeabe8bb3c7bc6c8cb0241ef84c4",
+   "stored_as": [
+    "rules.csv.gz"
+   ]
+  },
+  "rules_scored.csv": {
+   "rows": 476,
+   "bytes": 96101,
+   "sha256": "9bbe745c30ab597bd1fa513ae233f32d977a0efb12bfe55122928b84b27f712e",
+   "stored_as": [
+    "rules_scored.csv.gz"
+   ]
+  },
+  "stability.csv": {
+   "rows": 1508138,
+   "bytes": 76060166,
+   "sha256": "70d4e791cb5179814267132f5659b0899dafcfe172736d127e1c4300d193eac7",
+   "stored_as": [
+    "stability.csv.gz"
+   ]
+  },
+  "summary.txt": {
+   "rows": null,
+   "bytes": 50420,
+   "sha256": "fa9065788dd64040231e4036788ebce3ed55464ac94e9fea97c644ee567fcd29",
+   "stored_as": [
+    "summary.txt.gz"
+   ]
+  },
+  "tuned_settings.json": {
+   "rows": null,
+   "bytes": 29216,
+   "sha256": "2c7091af0df2e4049a595d1e45f035b471593681b925d52c8d040211ea30ab2e",
+   "stored_as": [
+    "tuned_settings.json.gz"
+   ]
+  },
+  "tuning.csv": {
+   "rows": 9018,
+   "bytes": 1655384,
+   "sha256": "0f51e0ced6f46d606500e584ca8b90821dfd4eb3207d3abbf6cc41a166e6bfd5",
+   "stored_as": [
+    "tuning.csv.gz"
+   ]
+  },
+  "validation.csv": {
+   "rows": 1508138,
+   "bytes": 152583858,
+   "sha256": "657290bf10efadc6d9bfd59e87cdbe65b27a424083c4b8c386ab94509bc0b748",
+   "stored_as": [
+    "validation.csv.gz.part00",
+    "validation.csv.gz.part01"
+   ]
+  }
+ },
+ "environment": {
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pandas": "3.1.1",
+  "matplotlib": "3.11.2",
+  "numba": "0.68.1",
+  "mealpy": "3.0.3",
+  "cma": "4.6.0",
+  "scikit-learn": "1.9.1"
+ },
+ "run_configuration": {
+  "out": "pidbench_results",
+  "tiers": "T1,T2,T3",
+  "quick": false,
+  "optimizers": "all",
+  "variants": "matched,step",
+  "budgets": "100,500,5000",
+  "bo_budget": 100,
+  "seeds": 10,
+  "no_ablation": false,
+  "no_tune": false,
+  "tune_configs": 12,
+  "no_validate": false,
+  "no_stability": false,
+  "no_pop100": false,
+  "workers": 23,
+  "report": false,
+  "headline": "library",
+  "list": false,
+  "tuned": [
+   "GWO",
+   "FPA",
+   "HHO",
+   "SCA",
+   "AOA",
+   "SSA",
+   "WOA",
+   "SA",
+   "GJO",
+   "ACOR",
+   "HS",
+   "Firefly",
+   "Bat",
+   "Aquila",
+   "BBO",
+   "Cuckoo",
+   "CLPSO",
+   "Jaya"
+  ],
+  "plants_version": "0.5",
+  "script_version": "pidbench-full 1.0",
+  "started": "2026-12-21 15:51:58"
+ },
+ "n_plants": 148
+}

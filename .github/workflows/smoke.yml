@@ -1,0 +1,25 @@
+name: smoke test
+on: [push, pull_request]
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt && pip install --no-deps mealpy==3.0.3 opfunu
+      - name: benchmark definition is in sync with the code
+        run: |
+          python src/export_benchmark.py --out /tmp/benchmark
+          diff -q /tmp/benchmark/protocol.json benchmark/protocol.json
+          diff -q /tmp/benchmark/optimizers.json benchmark/optimizers.json
+          python -c "import json; a=json.load(open('/tmp/benchmark/plants.json')); b=json.load(open('benchmark/plants.json')); assert [p['id'] for p in a['plants']]==[p['id'] for p in b['plants']] and a['plants_version']==b['plants_version']"
+      - name: tiny run (2 optimizers, 1 seed, quick plant set)
+        run: |
+          python src/pidbench_full.py --quick --optimizers DE,PSO --seeds 1 --budgets 100,200 \
+            --no-tune --no-pop100 --workers 2 --out smoke
+          test -s smoke/summary.txt
+      - name: released results are intact
+        run: |
+          if [ -f results/SHA256SUMS ]; then python src/results_tool.py verify --from results; fi

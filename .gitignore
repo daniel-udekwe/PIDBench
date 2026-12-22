@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+# working folders (the released raw results live in results/ as .gz parts)
+pidbench_results/
+smoke/
+paper/build/
+*.aux
+*.log
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+# Garpinger (2015) TFRT-7645 may not be redistributed: never commit his tables or
+# anything parsed from them
+garpinger*.txt
+garpinger_tables.csv
+garp_check.csv
+*.pdf
+!docs/*.pdf

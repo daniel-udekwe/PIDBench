@@ -1,0 +1,894 @@
+[
+ {
+  "name": "DE",
+  "family": "pre-2014",
+  "implementation": "scipy.optimize.differential_evolution",
+  "library": "scipy",
+  "settings": {
+   "strategy": "best1bin",
+   "popsize": 15,
+   "mutation": "(0.5, 1) dithered",
+   "recombination": 0.7,
+   "tol": 0,
+   "polish": false,
+   "vectorized": true,
+   "updating": "deferred",
+   "init": "latinhypercube"
+  },
+  "maxiter": "budget // (15 * D) - 1",
+  "seed": "seed (scipy rng/seed argument)"
+ },
+ {
+  "name": "CMA",
+  "family": "pre-2014",
+  "implementation": "pycma CMAEvolutionStrategy with IPOP restarts",
+  "library": "cma",
+  "settings": {
+   "sigma0": 0.3,
+   "bounds": [
+    0,
+    1
+   ],
+   "x0": "uniform random",
+   "restarts": "IPOP, popsize doubled",
+   "maxfevals": "remaining budget"
+  },
+  "seed": "cma seed = rng.integers(1, 2**31-1), rng = default_rng([seed, sum(map(ord, 'CMA'))])"
+ },
+ {
+  "name": "PSO",
+  "family": "pre-2014",
+  "implementation": "pidbench_full.opt_pso",
+  "library": "this repository",
+  "settings": {
+   "n": 30,
+   "w": 0.7298,
+   "c": 1.49618
+  },
+  "population_at_5000_headline": 100,
+  "seed": "numpy default_rng([seed, sum(map(ord, name))])"
+ },
+ {
+  "name": "GA",
+  "family": "pre-2014",
+  "implementation": "pidbench_full.opt_ga",
+  "library": "this repository",
+  "settings": {
+   "n": 50,
+   "elite": 2,
+   "pc": 0.9,
+   "eta_c": 15.0,
+   "eta_m": 20.0
+  },
+  "population_at_5000_headline": 100,
+  "seed": "numpy default_rng([seed, sum(map(ord, name))])"
+ },
+ {
+  "name": "GWO",
+  "family": "2014+",
+  "implementation": "pidbench_full.opt_gwo",
+  "library": "this repository",
+  "settings": {
+   "n": 30
+  },
+  "population_at_5000_headline": 100,
+  "seed": "numpy default_rng([seed, sum(map(ord, name))])",
+  "tuned_settings_search_space": {
+   "n": [
+    10,
+    20,
+    30,
+    50,
+    100
+   ]
+  },
+  "tuned_settings_candidates": "tune_configs(name, 12): config 0 = default, others drawn with random.Random(crc32(name))"
+ },
+ {
+  "name": "BO",
+  "family": "model-based",
+  "implementation": "pidbench_full.opt_bo (scikit-learn Gaussian process, expected improvement)",
+  "library": "scikit-learn",
+  "settings": {
+   "n_init": 10,
+   "n_cand": 2000,
+   "refit_every": 10
+  },
+  "budget": "100 evaluations only"
+ },
+ {
+  "name": "JADE",
+  "family": "DE variant",
+  "implementation": "mealpy.evolutionary_based.DE.JADE",
+  "library": "mealpy",
+  "settings": "library defaults except pop_size",
+  "pop_size": {
+   "100 and 500 evaluations": 30,
+   "5000 evaluations (headline)": 100,
+   "5000 evaluations (sensitivity check)": 30
+  },
+  "epochs": "calibrated so that the schedule ends at the budget; termination max_fe = budget",
+  "seed": "mealpy seed = rng.integers(1, 2**31-1) with rng = numpy default_rng([seed, sum(map(ord, name))])"
+ },
+ {
+  "name": "SHADE",
+  "family": "DE variant",
+  "implementation": "mealpy.evolutionary_based.SHADE.OriginalSHADE",
+  "library": "mealpy",
+  "settings": "library defaults except pop_size",
+  "pop_size": {
+   "100 and 500 evaluations": 30,
+   "5000 evaluations (headline)": 100,
+   "5000 evaluations (sensitivity check)": 30
+  },
+  "epochs": "calibrated so that the schedule ends at the budget; termination max_fe = budget",
+  "seed": "mealpy seed = rng.integers(1, 2**31-1) with rng = numpy default_rng([seed, sum(map(ord, name))])"
+ },
+ {
+  "name": "LSHADE",
+  "family": "DE variant",
+  "implementation": "mealpy.evolutionary_based.SHADE.L_SHADE",
+  "library": "mealpy",
+  "settings": "library defaults except pop_size",
+  "pop_size": {
+   "100 and 500 evaluations": 30,
+   "5000 evaluations (headline)": 100,
+   "5000 evaluations (sensitivity check)": 30
+  },
+  "epochs": "calibrated so that the schedule ends at the budget; termination max_fe = budget",
+  "seed": "mealpy seed = rng.integers(1, 2**31-1) with rng = numpy default_rng([seed, sum(map(ord, name))])"
+ },
+ {
+  "name": "LSHADEcnEpSin",
+  "family": "DE variant",
+  "implementation": "mealpy.sota_based.LSHADEcnEpSin.OriginalLSHADEcnEpSin",
+  "library": "mealpy",
+  "settings": "library defaults except pop_size",
+  "pop_size": {
+   "100 and 500 evaluations": 30,
+   "5000 evaluations (headline)": 100,
+   "5000 evaluations (sensitivity check)": 30
+  },
+  "epochs": "calibrated so that the schedule ends at the budget; termination max_fe = budget",
+  "seed": "mealpy seed = rng.integers(1, 2**31-1) with rng = numpy default_rng([seed, sum(map(ord, name))])"
+ },
+ {
+  "name": "IMODE",
+  "family": "DE variant",
+  "implementation": "mealpy.sota_based.IMODE.OriginalIMODE",
+  "library": "mealpy",
+  "settings": "library defaults except pop_size",
+  "pop_size": {
+   "100 and 500 evaluations": 30,
+   "5000 evaluations (headline)": 100,
+   "5000 evaluations (sensitivity check)": 30
+  },
+  "epochs": "calibrated so that the schedule ends at the budget; termination max_fe = budget",
+  "seed": "mealpy seed = rng.integers(1, 2**31-1) with rng = numpy default_rng([seed, sum(map(ord, name))])"
+ },
+ {
+  "name": "CLPSO",
+  "family": "pre-2014",
+  "implementation": "mealpy.swarm_based.PSO.CL_PSO",
+  "library": "mealpy",
+  "settings": "library defaults except pop_size",
+  "pop_size": {
+   "100 and 500 evaluations": 30,
+   "5000 evaluations (headline)": 100,
+   "5000 evaluations (sensitivity check)": 30
+  },
+  "epochs": "calibrated so that the schedule ends at the budget; termination max_fe = budget",
+  "seed": "mealpy seed = rng.integers(1, 2**31-1) with rng = numpy default_rng([seed, sum(map(ord, name))])",
+  "tuned_settings_search_space": {
+   "pop_size": [
+    10,
+    20,
+    30,
+    50,
+    100
+   ],
+   "c_local": [
+    "u",
+    0.5,
+    2.5
+   ],
+   "w_min": [
+    "u",
+    0.2,
+    0.6
+   ],
+   "w_max": [
+    "u",
+    0.6,
+    1.0
+   ],
+   "max_flag": [
+    3,
+    5,
+    7,
+    10
+   ]
+  },
+  "tuned_settings_candidates": "tune_configs(name, 12): config 0 = default, others drawn with random.Random(crc32(name))"
+ },
+ {
+  "name": "ABC",
+  "family": "pre-2014",
+  "implementation": "mealpy.swarm_based.ABC.OriginalABC",
+  "library": "mealpy",
+  "settings": "library defaults except pop_size",
+  "pop_size": {
+   "100 and 500 evaluations": 30,
+   "5000 evaluations (headline)": 100,
+   "5000 evaluations (sensitivity check)": 30
+  },
+  "epochs": "calibrated so that the schedule ends at the budget; termination max_fe = budget",
+  "seed": "mealpy seed = rng.integers(1, 2**31-1) with rng = numpy default_rng([seed, sum(map(ord, name))])"
+ },
+ {
+  "name": "ACOR",
+  "family": "pre-2014",
+  "implementation": "mealpy.swarm_based.ACOR.OriginalACOR",
+  "library": "mealpy",
+  "settings": "library defaults except pop_size",
+  "pop_size": {
+   "100 and 500 evaluations": 30,
+   "5000 evaluations (headline)": 100,
+   "5000 evaluations (sensitivity check)": 30
+  },
+  "epochs": "calibrated so that the schedule ends at the budget; termination max_fe = budget",
+  "seed": "mealpy seed = rng.integers(1, 2**31-1) with rng = numpy default_rng([seed, sum(map(ord, name))])",
+  "tuned_settings_search_space": {
+   "pop_size": [
+    10,
+    20,
+    30,
+    50,
+    100
+   ],
+   "sample_count": [
+    10,
+    25,
+    50
+   ],
+   "intent_factor": [
+    "u",
+    0.1,
+    1.0
+   ],
+   "zeta": [
+    "u",
+    0.5,
+    2.0
+   ]
+  },
+  "tuned_settings_candidates": "tune_configs(name, 12): config 0 = default, others drawn with random.Random(crc32(name))"
+ },
+ {
+  "name": "SA",
+  "family": "pre-2014",
+  "implementation": "mealpy.physics_based.SA.OriginalSA",
+  "library": "mealpy",
+  "settings": "library defaults except pop_size",
+  "pop_size": {
+   "100 and 500 evaluations": 30,
+   "5000 evaluations (headline)": 100,
+   "5000 evaluations (sensitivity check)": 30
+  },
+  "epochs": "calibrated so that the schedule ends at the budget; termination max_fe = budget",
+  "seed": "mealpy seed = rng.integers(1, 2**31-1) with rng = numpy default_rng([seed, sum(map(ord, name))])",
+  "tuned_settings_search_space": {
+   "pop_size": [
+    2,
+    5,
+    10,
+    30
+   ],
+   "temp_init": [
+    "log",
+    1.0,
+    1000.0
+   ],
+   "step_size": [
+    "log",
+    0.01,
+    0.5
+   ]
+  },
+  "tuned_settings_candidates": "tune_configs(name, 12): config 0 = default, others drawn with random.Random(crc32(name))"
+ },
+ {
+  "name": "HS",
+  "family": "pre-2014",
+  "implementation": "mealpy.music_based.HS.OriginalHS",
+  "library": "mealpy",
+  "settings": "library defaults except pop_size",
+  "pop_size": {
+   "100 and 500 evaluations": 30,
+   "5000 evaluations (headline)": 100,
+   "5000 evaluations (sensitivity check)": 30
+  },
+  "epochs": "calibrated so that the schedule ends at the budget; termination max_fe = budget",
+  "seed": "mealpy seed = rng.integers(1, 2**31-1) with rng = numpy default_rng([seed, sum(map(ord, name))])",
+  "tuned_settings_search_space": {
+   "pop_size": [
+    10,
+    20,
+    30,
+    50,
+    100
+   ],
+   "c_r": [
+    "u",
+    0.7,
+    0.99
+   ],
+   "pa_r": [
+    "u",
+    0.01,
+    0.5
+   ]
+  },
+  "tuned_settings_candidates": "tune_configs(name, 12): config 0 = default, others drawn with random.Random(crc32(name))"
+ },
+ {
+  "name": "BBO",
+  "family": "pre-2014",
+  "implementation": "mealpy.bio_based.BBO.OriginalBBO",
+  "library": "mealpy",
+  "settings": "library defaults except pop_size",
+  "pop_size": {
+   "100 and 500 evaluations": 30,
+   "5000 evaluations (headline)": 100,
+   "5000 evaluations (sensitivity check)": 30
+  },
+  "epochs": "calibrated so that the schedule ends at the budget; termination max_fe = budget",
+  "seed": "mealpy seed = rng.integers(1, 2**31-1) with rng = numpy default_rng([seed, sum(map(ord, name))])",
+  "tuned_settings_search_space": {
+   "pop_size": [
+    10,
+    20,
+    30,
+    50,
+    100
+   ],
+   "p_m": [
+    "log",
+    0.001,
+    0.2
+   ],
+   "n_elites": [
+    1,
+    2,
+    4
+   ]
+  },
+  "tuned_settings_candidates": "tune_configs(name, 12): config 0 = default, others drawn with random.Random(crc32(name))"
+ },
+ {
+  "name": "TLBO",
+  "family": "pre-2014",
+  "implementation": "mealpy.human_based.TLO.OriginalTLO",
+  "library": "mealpy",
+  "settings": "library defaults except pop_size",
+  "pop_size": {
+   "100 and 500 evaluations": 30,
+   "5000 evaluations (headline)": 100,
+   "5000 evaluations (sensitivity check)": 30
+  },
+  "epochs": "calibrated so that the schedule ends at the budget; termination max_fe = budget",
+  "seed": "mealpy seed = rng.integers(1, 2**31-1) with rng = numpy default_rng([seed, sum(map(ord, name))])"
+ },
+ {
+  "name": "Jaya",
+  "family": "2014+",
+  "implementation": "mealpy.swarm_based.JA.OriginalJA",
+  "library": "mealpy",
+  "settings": "library defaults except pop_size",
+  "pop_size": {
+   "100 and 500 evaluations": 30,
+   "5000 evaluations (headline)": 100,
+   "5000 evaluations (sensitivity check)": 30
+  },
+  "epochs": "calibrated so that the schedule ends at the budget; termination max_fe = budget",
+  "seed": "mealpy seed = rng.integers(1, 2**31-1) with rng = numpy default_rng([seed, sum(map(ord, name))])",
+  "tuned_settings_search_space": {
+   "pop_size": [
+    10,
+    20,
+    30,
+    50,
+    100
+   ]
+  },
+  "tuned_settings_candidates": "tune_configs(name, 12): config 0 = default, others drawn with random.Random(crc32(name))"
+ },
+ {
+  "name": "Cuckoo",
+  "family": "pre-2014",
+  "implementation": "mealpy.swarm_based.CSA.OriginalCSA",
+  "library": "mealpy",
+  "settings": "library defaults except pop_size",
+  "pop_size": {
+   "100 and 500 evaluations": 30,
+   "5000 evaluations (headline)": 100,
+   "5000 evaluations (sensitivity check)": 30
+  },
+  "epochs": "calibrated so that the schedule ends at the budget; termination max_fe = budget",
+  "seed": "mealpy seed = rng.integers(1, 2**31-1) with rng = numpy default_rng([seed, sum(map(ord, name))])",
+  "tuned_settings_search_space": {
+   "pop_size": [
+    10,
+    20,
+    30,
+    50,
+    100
+   ],
+   "p_a": [
+    "u",
+    0.05,
+    0.5
+   ]
+  },
+  "tuned_settings_candidates": "tune_configs(name, 12): config 0 = default, others drawn with random.Random(crc32(name))"
+ },
+ {
+  "name": "Bat",
+  "family": "pre-2014",
+  "implementation": "mealpy.swarm_based.BA.OriginalBA",
+  "library": "mealpy",
+  "settings": "library defaults except pop_size",
+  "pop_size": {
+   "100 and 500 evaluations": 30,
+   "5000 evaluations (headline)": 100,
+   "5000 evaluations (sensitivity check)": 30
+  },
+  "epochs": "calibrated so that the schedule ends at the budget; termination max_fe = budget",
+  "seed": "mealpy seed = rng.integers(1, 2**31-1) with rng = numpy default_rng([seed, sum(map(ord, name))])",
+  "tuned_settings_search_space": {
+   "pop_size": [
+    10,
+    20,
+    30,
+    50,
+    100
+   ],
+   "loudness": [
+    "u",
+    0.5,
+    1.0
+   ],
+   "pulse_rate": [
+    "u",
+    0.5,
+    1.0
+   ],
+   "pf_max": [
+    "u",
+    5.0,
+    20.0
+   ]
+  },
+  "tuned_settings_candidates": "tune_configs(name, 12): config 0 = default, others drawn with random.Random(crc32(name))"
+ },
+ {
+  "name": "Firefly",
+  "family": "pre-2014",
+  "implementation": "mealpy.swarm_based.FFA.OriginalFFA",
+  "library": "mealpy",
+  "settings": "library defaults except pop_size",
+  "pop_size": {
+   "100 and 500 evaluations": 30,
+   "5000 evaluations (headline)": 100,
+   "5000 evaluations (sensitivity check)": 30
+  },
+  "epochs": "calibrated so that the schedule ends at the budget; termination max_fe = budget",
+  "seed": "mealpy seed = rng.integers(1, 2**31-1) with rng = numpy default_rng([seed, sum(map(ord, name))])",
+  "tuned_settings_search_space": {
+   "pop_size": [
+    10,
+    20,
+    30,
+    50
+   ],
+   "gamma": [
+    "log",
+    0.001,
+    1.0
+   ],
+   "beta_base": [
+    "u",
+    0.5,
+    2.0
+   ],
+   "alpha": [
+    "u",
+    0.01,
+    0.5
+   ],
+   "alpha_damp": [
+    "u",
+    0.9,
+    0.999
+   ]
+  },
+  "tuned_settings_candidates": "tune_configs(name, 12): config 0 = default, others drawn with random.Random(crc32(name))"
+ },
+ {
+  "name": "FPA",
+  "family": "pre-2014",
+  "implementation": "mealpy.evolutionary_based.FPA.OriginalFPA",
+  "library": "mealpy",
+  "settings": "library defaults except pop_size",
+  "pop_size": {
+   "100 and 500 evaluations": 30,
+   "5000 evaluations (headline)": 100,
+   "5000 evaluations (sensitivity check)": 30
+  },
+  "epochs": "calibrated so that the schedule ends at the budget; termination max_fe = budget",
+  "seed": "mealpy seed = rng.integers(1, 2**31-1) with rng = numpy default_rng([seed, sum(map(ord, name))])",
+  "tuned_settings_search_space": {
+   "pop_size": [
+    10,
+    20,
+    30,
+    50,
+    100
+   ],
+   "p_s": [
+    "u",
+    0.1,
+    0.95
+   ],
+   "levy_multiplier": [
+    "log",
+    0.01,
+    1.0
+   ]
+  },
+  "tuned_settings_candidates": "tune_configs(name, 12): config 0 = default, others drawn with random.Random(crc32(name))"
+ },
+ {
+  "name": "SOS",
+  "family": "2014+",
+  "implementation": "mealpy.bio_based.SOS.OriginalSOS",
+  "library": "mealpy",
+  "settings": "library defaults except pop_size",
+  "pop_size": {
+   "100 and 500 evaluations": 30,
+   "5000 evaluations (headline)": 100,
+   "5000 evaluations (sensitivity check)": 30
+  },
+  "epochs": "calibrated so that the schedule ends at the budget; termination max_fe = budget",
+  "seed": "mealpy seed = rng.integers(1, 2**31-1) with rng = numpy default_rng([seed, sum(map(ord, name))])"
+ },
+ {
+  "name": "WOA",
+  "family": "2014+",
+  "implementation": "mealpy.swarm_based.WOA.OriginalWOA",
+  "library": "mealpy",
+  "settings": "library defaults except pop_size",
+  "pop_size": {
+   "100 and 500 evaluations": 30,
+   "5000 evaluations (headline)": 100,
+   "5000 evaluations (sensitivity check)": 30
+  },
+  "epochs": "calibrated so that the schedule ends at the budget; termination max_fe = budget",
+  "seed": "mealpy seed = rng.integers(1, 2**31-1) with rng = numpy default_rng([seed, sum(map(ord, name))])",
+  "tuned_settings_search_space": {
+   "pop_size": [
+    10,
+    20,
+    30,
+    50,
+    100
+   ]
+  },
+  "tuned_settings_candidates": "tune_configs(name, 12): config 0 = default, others drawn with random.Random(crc32(name))"
+ },
+ {
+  "name": "HHO",
+  "family": "2014+",
+  "implementation": "mealpy.swarm_based.HHO.OriginalHHO",
+  "library": "mealpy",
+  "settings": "library defaults except pop_size",
+  "pop_size": {
+   "100 and 500 evaluations": 30,
+   "5000 evaluations (headline)": 100,
+   "5000 evaluations (sensitivity check)": 30
+  },
+  "epochs": "calibrated so that the schedule ends at the budget; termination max_fe = budget",
+  "seed": "mealpy seed = rng.integers(1, 2**31-1) with rng = numpy default_rng([seed, sum(map(ord, name))])",
+  "tuned_settings_search_space": {
+   "pop_size": [
+    10,
+    20,
+    30,
+    50,
+    100
+   ]
+  },
+  "tuned_settings_candidates": "tune_configs(name, 12): config 0 = default, others drawn with random.Random(crc32(name))"
+ },
+ {
+  "name": "MFO",
+  "family": "2014+",
+  "implementation": "mealpy.swarm_based.MFO.OriginalMFO",
+  "library": "mealpy",
+  "settings": "library defaults except pop_size",
+  "pop_size": {
+   "100 and 500 evaluations": 30,
+   "5000 evaluations (headline)": 100,
+   "5000 evaluations (sensitivity check)": 30
+  },
+  "epochs": "calibrated so that the schedule ends at the budget; termination max_fe = budget",
+  "seed": "mealpy seed = rng.integers(1, 2**31-1) with rng = numpy default_rng([seed, sum(map(ord, name))])"
+ },
+ {
+  "name": "SCA",
+  "family": "2014+",
+  "implementation": "mealpy.math_based.SCA.OriginalSCA",
+  "library": "mealpy",
+  "settings": "library defaults except pop_size",
+  "pop_size": {
+   "100 and 500 evaluations": 30,
+   "5000 evaluations (headline)": 100,
+   "5000 evaluations (sensitivity check)": 30
+  },
+  "epochs": "calibrated so that the schedule ends at the budget; termination max_fe = budget",
+  "seed": "mealpy seed = rng.integers(1, 2**31-1) with rng = numpy default_rng([seed, sum(map(ord, name))])",
+  "tuned_settings_search_space": {
+   "pop_size": [
+    10,
+    20,
+    30,
+    50,
+    100
+   ]
+  },
+  "tuned_settings_candidates": "tune_configs(name, 12): config 0 = default, others drawn with random.Random(crc32(name))"
+ },
+ {
+  "name": "ALO",
+  "family": "2014+",
+  "implementation": "mealpy.swarm_based.ALO.OriginalALO",
+  "library": "mealpy",
+  "settings": "library defaults except pop_size",
+  "pop_size": {
+   "100 and 500 evaluations": 30,
+   "5000 evaluations (headline)": 100,
+   "5000 evaluations (sensitivity check)": 30
+  },
+  "epochs": "calibrated so that the schedule ends at the budget; termination max_fe = budget",
+  "seed": "mealpy seed = rng.integers(1, 2**31-1) with rng = numpy default_rng([seed, sum(map(ord, name))])"
+ },
+ {
+  "name": "MVO",
+  "family": "2014+",
+  "implementation": "mealpy.physics_based.MVO.OriginalMVO",
+  "library": "mealpy",
+  "settings": "library defaults except pop_size",
+  "pop_size": {
+   "100 and 500 evaluations": 30,
+   "5000 evaluations (headline)": 100,
+   "5000 evaluations (sensitivity check)": 30
+  },
+  "epochs": "calibrated so that the schedule ends at the budget; termination max_fe = budget",
+  "seed": "mealpy seed = rng.integers(1, 2**31-1) with rng = numpy default_rng([seed, sum(map(ord, name))])"
+ },
+ {
+  "name": "SSA",
+  "family": "2014+",
+  "implementation": "mealpy.swarm_based.SSA.OriginalSSA",
+  "library": "mealpy",
+  "settings": "library defaults except pop_size",
+  "pop_size": {
+   "100 and 500 evaluations": 30,
+   "5000 evaluations (headline)": 100,
+   "5000 evaluations (sensitivity check)": 30
+  },
+  "epochs": "calibrated so that the schedule ends at the budget; termination max_fe = budget",
+  "seed": "mealpy seed = rng.integers(1, 2**31-1) with rng = numpy default_rng([seed, sum(map(ord, name))])",
+  "tuned_settings_search_space": {
+   "pop_size": [
+    10,
+    20,
+    30,
+    50,
+    100
+   ],
+   "ST": [
+    "u",
+    0.5,
+    1.0
+   ],
+   "PD": [
+    "u",
+    0.1,
+    0.5
+   ],
+   "SD": [
+    "u",
+    0.05,
+    0.3
+   ]
+  },
+  "tuned_settings_candidates": "tune_configs(name, 12): config 0 = default, others drawn with random.Random(crc32(name))"
+ },
+ {
+  "name": "MPA",
+  "family": "2014+",
+  "implementation": "mealpy.swarm_based.MPA.OriginalMPA",
+  "library": "mealpy",
+  "settings": "library defaults except pop_size",
+  "pop_size": {
+   "100 and 500 evaluations": 30,
+   "5000 evaluations (headline)": 100,
+   "5000 evaluations (sensitivity check)": 30
+  },
+  "epochs": "calibrated so that the schedule ends at the budget; termination max_fe = budget",
+  "seed": "mealpy seed = rng.integers(1, 2**31-1) with rng = numpy default_rng([seed, sum(map(ord, name))])"
+ },
+ {
+  "name": "SMA",
+  "family": "2014+",
+  "implementation": "mealpy.bio_based.SMA.OriginalSMA",
+  "library": "mealpy",
+  "settings": "library defaults except pop_size",
+  "pop_size": {
+   "100 and 500 evaluations": 30,
+   "5000 evaluations (headline)": 100,
+   "5000 evaluations (sensitivity check)": 30
+  },
+  "epochs": "calibrated so that the schedule ends at the budget; termination max_fe = budget",
+  "seed": "mealpy seed = rng.integers(1, 2**31-1) with rng = numpy default_rng([seed, sum(map(ord, name))])"
+ },
+ {
+  "name": "EO",
+  "family": "2014+",
+  "implementation": "mealpy.physics_based.EO.OriginalEO",
+  "library": "mealpy",
+  "settings": "library defaults except pop_size",
+  "pop_size": {
+   "100 and 500 evaluations": 30,
+   "5000 evaluations (headline)": 100,
+   "5000 evaluations (sensitivity check)": 30
+  },
+  "epochs": "calibrated so that the schedule ends at the budget; termination max_fe = budget",
+  "seed": "mealpy seed = rng.integers(1, 2**31-1) with rng = numpy default_rng([seed, sum(map(ord, name))])"
+ },
+ {
+  "name": "AOA",
+  "family": "2014+",
+  "implementation": "mealpy.math_based.AOA.OriginalAOA",
+  "library": "mealpy",
+  "settings": "library defaults except pop_size",
+  "pop_size": {
+   "100 and 500 evaluations": 30,
+   "5000 evaluations (headline)": 100,
+   "5000 evaluations (sensitivity check)": 30
+  },
+  "epochs": "calibrated so that the schedule ends at the budget; termination max_fe = budget",
+  "seed": "mealpy seed = rng.integers(1, 2**31-1) with rng = numpy default_rng([seed, sum(map(ord, name))])",
+  "tuned_settings_search_space": {
+   "pop_size": [
+    10,
+    20,
+    30,
+    50,
+    100
+   ],
+   "alpha": [
+    "u",
+    1.0,
+    10.0
+   ],
+   "miu": [
+    "u",
+    0.1,
+    0.9
+   ],
+   "moa_min": [
+    "u",
+    0.1,
+    0.4
+   ],
+   "moa_max": [
+    "u",
+    0.5,
+    1.0
+   ]
+  },
+  "tuned_settings_candidates": "tune_configs(name, 12): config 0 = default, others drawn with random.Random(crc32(name))"
+ },
+ {
+  "name": "Aquila",
+  "family": "2014+",
+  "implementation": "mealpy.swarm_based.AO.OriginalAO",
+  "library": "mealpy",
+  "settings": "library defaults except pop_size",
+  "pop_size": {
+   "100 and 500 evaluations": 30,
+   "5000 evaluations (headline)": 100,
+   "5000 evaluations (sensitivity check)": 30
+  },
+  "epochs": "calibrated so that the schedule ends at the budget; termination max_fe = budget",
+  "seed": "mealpy seed = rng.integers(1, 2**31-1) with rng = numpy default_rng([seed, sum(map(ord, name))])",
+  "tuned_settings_search_space": {
+   "pop_size": [
+    10,
+    20,
+    30,
+    50,
+    100
+   ]
+  },
+  "tuned_settings_candidates": "tune_configs(name, 12): config 0 = default, others drawn with random.Random(crc32(name))"
+ },
+ {
+  "name": "GJO",
+  "family": "2014+",
+  "implementation": "mealpy.swarm_based.GJO.OriginalGJO",
+  "library": "mealpy",
+  "settings": "library defaults except pop_size",
+  "pop_size": {
+   "100 and 500 evaluations": 30,
+   "5000 evaluations (headline)": 100,
+   "5000 evaluations (sensitivity check)": 30
+  },
+  "epochs": "calibrated so that the schedule ends at the budget; termination max_fe = budget",
+  "seed": "mealpy seed = rng.integers(1, 2**31-1) with rng = numpy default_rng([seed, sum(map(ord, name))])",
+  "tuned_settings_search_space": {
+   "pop_size": [
+    10,
+    20,
+    30,
+    50,
+    100
+   ]
+  },
+  "tuned_settings_candidates": "tune_configs(name, 12): config 0 = default, others drawn with random.Random(crc32(name))"
+ },
+ {
+  "name": "GBO",
+  "family": "2014+",
+  "implementation": "mealpy.math_based.GBO.OriginalGBO",
+  "library": "mealpy",
+  "settings": "library defaults except pop_size",
+  "pop_size": {
+   "100 and 500 evaluations": 30,
+   "5000 evaluations (headline)": 100,
+   "5000 evaluations (sensitivity check)": 30
+  },
+  "epochs": "calibrated so that the schedule ends at the budget; termination max_fe = budget",
+  "seed": "mealpy seed = rng.integers(1, 2**31-1) with rng = numpy default_rng([seed, sum(map(ord, name))])"
+ },
+ {
+  "name": "RUN",
+  "family": "2014+",
+  "implementation": "mealpy.math_based.RUN.OriginalRUN",
+  "library": "mealpy",
+  "settings": "library defaults except pop_size",
+  "pop_size": {
+   "100 and 500 evaluations": 30,
+   "5000 evaluations (headline)": 100,
+   "5000 evaluations (sensitivity check)": 30
+  },
+  "epochs": "calibrated so that the schedule ends at the budget; termination max_fe = budget",
+  "seed": "mealpy seed = rng.integers(1, 2**31-1) with rng = numpy default_rng([seed, sum(map(ord, name))])"
+ },
+ {
+  "name": "INFO",
+  "family": "2014+",
+  "implementation": "mealpy.math_based.INFO.OriginalINFO",
+  "library": "mealpy",
+  "settings": "library defaults except pop_size",
+  "pop_size": {
+   "100 and 500 evaluations": 30,
+   "5000 evaluations (headline)": 100,
+   "5000 evaluations (sensitivity check)": 30
+  },
+  "epochs": "calibrated so that the schedule ends at the budget; termination max_fe = budget",
+  "seed": "mealpy seed = rng.integers(1, 2**31-1) with rng = numpy default_rng([seed, sum(map(ord, name))])"
+ }
+]

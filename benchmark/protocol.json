@@ -1,0 +1,68 @@
+{
+ "script_version": "pidbench-full 1.0",
+ "plants_version": "0.5",
+ "controller": {
+  "form": "parallel PID, derivative on measurement, first-order filter Tf = Td/N",
+  "N": 10.0,
+  "tracks": [
+   "PI",
+   "PID"
+  ]
+ },
+ "objective": "IAE on the true plant after the tier's scenario; finite horizon, ZOH discretization",
+ "penalized_cost": "IAE + 1e3*tail + 1e6*(1+violation) per violated constraint (see paper, Eq. penalty)",
+ "constraints": {
+  "matched": "Ms <= Ms(rule) and noise gain kp(1+N) (PID) or kp (PI) <= rule's",
+  "step": "as matched, but optimized and constrained on the fitted step-test model",
+  "Ms-only": "Ms <= Ms(rule) only (DE ablation)",
+  "unconstrained": "no constraints (DE ablation)",
+  "fixed_tracks": {
+   "Ms1.4-PI": [
+    "PI",
+    1.4
+   ],
+   "Ms2.0-PI": [
+    "PI",
+    2.0
+   ],
+   "Ms1.4-PID": [
+    "PID",
+    1.4
+   ],
+   "Ms2.0-PID": [
+    "PID",
+    2.0
+   ]
+  }
+ },
+ "budgets": [
+  100,
+  500,
+  5000
+ ],
+ "bo_budget": 100,
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "seeding": {
+  "optimizer": "numpy default_rng([seed, sum(map(ord, optimizer_name))]); DE uses seed directly",
+  "search_box_shift": "numpy default_rng(crc32(plant_id)).uniform(-1, 1, 3) decades",
+  "measurement_noise": "numpy default_rng(crc32(plant_id))",
+  "tuned_settings_candidates": "random.Random(crc32(optimizer_name))",
+  "tuned_settings_runs": "seed 100 on the 18 training plants"
+ },
+ "safety": {
+  "run": "stable (Nyquist) and Ms <= 1.05 * limit",
+  "case": "every seed safe"
+ },
+ "reliability": "share of runs with IAE <= 1.01 * best IAE found under the same limits"
+}

@@ -1,0 +1,11 @@
+# Versions on which the scripts were developed and tested. The paper's own run
+# environment is recorded in results/manifest.json ("environment").
+numpy>=2.0
+scipy>=1.14
+pandas>=2.2
+matplotlib>=3.9
+numba>=0.60
+cma>=3.3
+scikit-learn>=1.5
+# mealpy pins old versions of its dependencies; install it separately with
+#   pip install --no-deps mealpy==3.0.3 opfunu
