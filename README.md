@@ -18,7 +18,7 @@ This repository holds everything needed to check or extend the paper:
 | 1 | All plant models, with version identifiers | `benchmark/plants.json`, `benchmark/plants.csv` (generated from `src/pidbench_full.py`) |
 | 2 | The complete optimization code | `src/pidbench_full.py` |
 | 3 | Algorithm configurations and random seeds | `benchmark/optimizers.json`, `benchmark/protocol.json`, and the seeding section below |
-| 4 | Raw experimental results | `results/` (compressed, with checksums and a manifest) |
+| 4 | Raw experimental results | assets of the GitHub release `v1.0`; checksums and manifest in `results/` |
 | 5 | Scripts for every table and figure | `src/make_figures.py`, `src/reanalysis.py`, `src/make_concept_figures.py`, `src/rep_avr*.py`, `src/garp_check.py` |
 | 6 | Reproduction instructions | this file and `docs/paper_map.md` |
 
@@ -48,8 +48,8 @@ src/
   rep_avr.py          AVR chain, step 1 (published controllers under PIDBench rules)
   rep_avr_step2.py    AVR chain, step 2 (the chain under equal conditions)
   results_tool.py     pack / unpack / verify the released results
-results/              released raw results (*.csv.gz, split into parts if large),
-                      manifest.json, SHA256SUMS
+results/              manifest.json and SHA256SUMS of the released raw results; the
+                      *.csv.gz files themselves are assets of the GitHub release v1.0
 docs/paper_map.md     which script produces which table and figure
 ```
 
@@ -60,7 +60,7 @@ docs/paper_map.md     which script produces which table and figure
 Python 3.11 or newer.
 
 ```bash
-git clone https://github.com/OWNER/PIDBench.git      # TODO: repository URL
+git clone https://github.com/daniel-udekwe/PIDBench.git
 cd PIDBench
 python -m venv .venv && source .venv/bin/activate    # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
@@ -80,6 +80,10 @@ There are two levels. Level A regenerates every number, table and figure from th
 released raw results in minutes. Level B reruns the experiments.
 
 ### A. From the released results (minutes)
+
+The raw results are attached to the GitHub release `v1.0`, not stored in the Git
+history. Download all release assets into `results/` (next to `manifest.json` and
+`SHA256SUMS`), then:
 
 ```bash
 python src/results_tool.py unpack --from results --to pidbench_results   # verifies checksums
@@ -196,7 +200,7 @@ scoring — applies unchanged, so its results are directly comparable to those r
 
 ## Citation
 
-See `CITATION.cff`. Please cite the paper and the archived release (Zenodo DOI).
+See `CITATION.cff`. Please cite the paper and the release version you used.
 
 ## Licence
 

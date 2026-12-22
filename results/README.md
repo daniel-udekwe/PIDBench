@@ -1,5 +1,10 @@
 # Released results
 
+The data files are attached to the GitHub release `v1.0`
+(https://github.com/daniel-udekwe/PIDBench/releases/tag/v1.0). Download all its assets
+into this folder; this folder in the repository holds only `manifest.json` and
+`SHA256SUMS`, against which `results_tool.py verify` checks them.
+
 Raw results of the run reported in the paper (script `pidbench-full 1.0`, plants `0.5`,
 10 seeds), as gzip files. Files larger than 45 MB are split into numbered parts
 (`results.csv.gz.part00`, `.part01`, ...). `manifest.json` lists every file with its row

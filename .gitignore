@@ -18,3 +18,5 @@ garpinger_tables.csv
 garp_check.csv
 *.pdf
 !docs/*.pdf
+
+results/*.gz*
